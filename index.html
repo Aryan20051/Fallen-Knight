@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fallen Knight | Life RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="nebula"></div>
+
+  <div class="app-wrap">
+    <div class="app-shell" id="appShell">
+      <header class="topbar card">
+        <div>
+          <p class="eyebrow">Fallen Knight System</p>
+          <h1 id="pageTitle">Home</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="soundToggle" aria-label="Toggle sound">🔊</button>
+          <button class="icon-btn" id="editNameBtn" aria-label="Edit name">✎</button>
+          <button class="icon-btn" id="resetProfileBtn" aria-label="Reset profile">↺</button>
+        </div>
+      </header>
+
+      <section class="quote card">
+        <p id="motivationQuote">"The version of you in 60 days is watching."</p>
+        <span id="todayLabel"></span>
+      </section>
+
+      <section class="profile-switch card">
+        <button class="switch-btn active" data-user="user1">Knight I</button>
+        <button class="switch-btn" data-user="user2">Knight II</button>
+      </section>
+
+      <section class="power-strip card">
+        <article class="power-pill">
+          <span>Total XP Today</span>
+          <strong id="xpToday">0</strong>
+        </article>
+        <article class="power-pill">
+          <span>Active Quests</span>
+          <strong id="activeQuestCount">0</strong>
+        </article>
+        <article class="power-pill">
+          <span>Rank Path</span>
+          <strong id="rankPath">Lv 1</strong>
+        </article>
+      </section>
+
+      <main class="pages">
+        <section id="home" class="page active" data-title="Home">
+          <article class="hero card neon-blue" id="heroCard">
+            <div class="hero-avatar">
+              <div class="avatar-frame">
+                <div class="avatar-core">⚔</div>
+              </div>
+              <div class="avatar-meta">
+                <h2 id="usernameDisplay">Jeremy</h2>
+                <p id="rankDisplay">Fallen Knight</p>
+                <p class="level-line" id="levelDisplay">Level 1</p>
+              </div>
+            </div>
+
+            <div class="xp-wrap">
+              <div class="xp-top">
+                <span id="xpText">0 / 100 XP</span>
+                <span id="streakText">Streak 0</span>
+              </div>
+              <div class="xp-bar">
+                <div class="xp-fill" id="xpFill"></div>
+              </div>
+            </div>
+
+            <div class="stat-orbs" id="homeStatOrbs"></div>
+          </article>
+
+          <article class="card quest-card">
+            <div class="section-head">
+              <h3>Daily Quests</h3>
+              <div class="section-actions">
+                <span id="taskCount">0 / 0</span>
+                <button class="mini-btn" id="toggleTaskForm" type="button">Add Quest</button>
+              </div>
+            </div>
+            <form id="taskForm" class="task-form" autocomplete="off">
+              <input id="taskTitleInput" type="text" maxlength="42" placeholder="Quest title..." required />
+              <select id="taskTypeInput" required>
+                <option value="core">Core</option>
+                <option value="support" selected>Support</option>
+                <option value="optional">Optional</option>
+              </select>
+              <select id="taskDifficultyInput" required>
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+              <select id="taskStatInput" required>
+                <option value="physical">Physical</option>
+                <option value="mental">Mental</option>
+                <option value="discipline">Discipline</option>
+                <option value="social">Social</option>
+                <option value="intellectual">Intellect</option>
+                <option value="ambition">Ambition</option>
+              </select>
+              <button class="mini-btn mini-btn-primary" type="submit">Create</button>
+            </form>
+            <div id="taskList" class="task-list"></div>
+          </article>
+        </section>
+
+        <section id="progress" class="page" data-title="Progress">
+          <article class="card">
+            <div class="section-head">
+              <h3>Overall Progress</h3>
+              <span id="overallRating">0</span>
+            </div>
+            <div class="radar-wrap">
+              <canvas id="radarCanvas" width="320" height="320"></canvas>
+            </div>
+          </article>
+          <article class="stats-grid" id="statsGrid"></article>
+        </section>
+
+        <section id="journey" class="page" data-title="60-Day Journey">
+          <article class="card">
+            <h3 id="journeyHeadline">Day 1</h3>
+
+            <div class="journey-ring" aria-hidden="true">
+              <span class="node n1"></span>
+              <span class="node n2"></span>
+              <span class="node n3"></span>
+              <span class="node n4"></span>
+              <span class="node n5"></span>
+              <span class="node n6"></span>
+              <span class="journey-day" id="journeyDayLabel">Day 1</span>
+            </div>
+
+            <div class="journey-progress">
+              <div class="journey-fill" id="journeyFill"></div>
+            </div>
+            <p class="muted" id="journeyLabel">Your 60-day program is ready.</p>
+
+            <div class="week-tabs" id="weekTabs"></div>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <h3 id="weekTitle">Week 1 Missions</h3>
+              <span id="dayCounter">Day 1 / 60</span>
+            </div>
+            <div id="journeyTaskList" class="journey-list"></div>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <h3>Timeline</h3>
+              <span>Day 1 → Day 60</span>
+            </div>
+            <div id="timeline" class="timeline"></div>
+          </article>
+        </section>
+
+        <section id="ranks" class="page" data-title="Ranks">
+          <article class="card">
+            <div class="section-head">
+              <h3 id="currentRankTitle">Current Rank</h3>
+              <span id="nextRankText">0 levels to next rank</span>
+            </div>
+          </article>
+          <article class="card ladder-card">
+            <div id="rankLadder" class="rank-ladder"></div>
+          </article>
+        </section>
+
+        <section id="challenges" class="page" data-title="Challenges">
+          <article class="card">
+            <div class="section-head">
+              <h3>Daily Challenges</h3>
+              <span id="challengeReset">Resets in --:--:--</span>
+            </div>
+            <div id="challengeList" class="challenge-list"></div>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <h3>Streak Engine</h3>
+              <span>Stay Unbreakable</span>
+            </div>
+            <div class="streak-panels">
+              <div class="streak-card">
+                <span>Current</span>
+                <strong id="currentStreak">0</strong>
+              </div>
+              <div class="streak-card">
+                <span>Best</span>
+                <strong id="bestStreak">0</strong>
+              </div>
+              <div class="streak-card">
+                <span>Tasks Today</span>
+                <strong id="tasksToday">0</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section id="profile" class="page" data-title="Profile">
+          <article class="card profile-top">
+            <div class="profile-header">
+              <div class="profile-avatar">👤</div>
+              <div>
+                <h3 id="profileName">Jeremy</h3>
+                <p id="profileRank">Fallen Knight</p>
+              </div>
+            </div>
+            <div class="rank-progress">
+              <div class="rank-progress-fill" id="rankProgressFill"></div>
+            </div>
+            <p class="muted">Global Rank Progression</p>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <h3>Rank Badges</h3>
+              <span>Unlocked</span>
+            </div>
+            <div id="badgeList" class="badge-list"></div>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <h3>Achievements</h3>
+              <span id="achievementCount">0 / 0</span>
+            </div>
+            <div id="achievementGrid" class="achievement-grid"></div>
+          </article>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-page="home">🏠<span>Home</span></button>
+        <button class="nav-btn" data-page="progress">📈<span>Progress</span></button>
+        <button class="nav-btn" data-page="journey">🗓<span>Journey</span></button>
+        <button class="nav-btn" data-page="ranks">⚔<span>Ranks</span></button>
+        <button class="nav-btn" data-page="challenges">🔥<span>Challenges</span></button>
+        <button class="nav-btn" data-page="profile">👤<span>Profile</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="rank-burst" id="rankBurst"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
